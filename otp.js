@@ -40,9 +40,12 @@ function onSubmit(formId, action) {
 
 onSubmit('step-email', async () => {
   email = $('email').value;
-  token = (await post('/api/send-otp', { email })).token;
+  const data = await post('/api/send-otp', { email });
+  token = data.token;
   show('step-code');
-  $('message').textContent = `We sent a 6-digit code to ${email}.`;
+  $('message').textContent = data.demoCode
+    ? `Demo mode: no email is sent. Your code is ${data.demoCode}.`
+    : `We sent a 6-digit code to ${email}.`;
 });
 
 onSubmit('step-code', async () => {
@@ -51,13 +54,14 @@ onSubmit('step-code', async () => {
 });
 
 onSubmit('step-request', async () => {
-  const { reference } = await post('/api/submit-request', {
+  const { reference, demo } = await post('/api/submit-request', {
     verified,
     type: $('type').value,
     details: $('details').value,
   });
   show('step-done');
   $('reference').textContent = reference;
+  if (demo) $('message').textContent = 'Demo mode: this request was not sent or saved.';
 });
 
 $('change-email').addEventListener('click', () => {

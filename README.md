@@ -2,6 +2,10 @@
 
 Landing page and Privacy Center with email OTP verification.
 
+## Demo mode
+
+If `SMTP_USER` or `SMTP_PASS` is missing, the site runs in demo mode. The code is shown on screen, and privacy requests are not sent or saved. No environment variables are needed. To verify real email addresses and receive requests, set the variables below and redeploy.
+
 ## Deploy on Vercel
 
 1. Push this folder to its own GitHub repository.

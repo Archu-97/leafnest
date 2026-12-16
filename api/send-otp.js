@@ -1,5 +1,5 @@
 const crypto = require('crypto');
-const { OTP_TTL_MS, limited, sign, cleanEmail, sendMail, handler } = require('./_shared');
+const { OTP_TTL_MS, isDemo, limited, sign, cleanEmail, sendMail, handler } = require('./_shared');
 
 module.exports = handler(async (body, req, res) => {
   const email = cleanEmail(body.email);
@@ -12,6 +12,8 @@ module.exports = handler(async (body, req, res) => {
 
   const code = String(crypto.randomInt(0, 1000000)).padStart(6, '0');
   const token = sign({ email, exp: Date.now() + OTP_TTL_MS, id: crypto.randomUUID() }, code);
+
+  if (isDemo()) return res.status(200).json({ token, demoCode: code });
 
   await sendMail(
     email,

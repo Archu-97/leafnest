@@ -16,7 +16,13 @@ function limited(key, max, windowMs) {
   return false;
 }
 
+// Without mail settings the site runs in demo mode: codes are shown on screen and nothing is emailed.
+function isDemo() {
+  return !process.env.SMTP_USER || !process.env.SMTP_PASS;
+}
+
 function secret() {
+  if (isDemo()) return 'demo-only-secret';
   if (!process.env.OTP_SECRET) throw new Error('OTP_SECRET is not set');
   return process.env.OTP_SECRET;
 }
@@ -76,4 +82,4 @@ function handler(fn) {
   };
 }
 
-module.exports = { OTP_TTL_MS, VERIFIED_TTL_MS, limited, sign, verify, cleanEmail, sendMail, handler };
+module.exports = { OTP_TTL_MS, VERIFIED_TTL_MS, isDemo, limited, sign, verify, cleanEmail, sendMail, handler };

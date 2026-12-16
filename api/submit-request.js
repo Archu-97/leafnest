@@ -1,5 +1,5 @@
 const crypto = require('crypto');
-const { limited, verify, sendMail, handler } = require('./_shared');
+const { isDemo, limited, verify, sendMail, handler } = require('./_shared');
 
 const TYPES = {
   access: 'Access my data',
@@ -20,6 +20,8 @@ module.exports = handler(async (body, req, res) => {
 
   const reference = `PR-${crypto.randomBytes(4).toString('hex').toUpperCase()}`;
   const details = String(body.details || '').slice(0, 2000);
+
+  if (isDemo()) return res.status(200).json({ reference, demo: true });
 
   await sendMail(
     process.env.SUPPORT_EMAIL || process.env.SMTP_USER,
