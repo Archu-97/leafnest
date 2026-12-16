@@ -1,5 +1,5 @@
-const crypto = require('crypto');
-const { isDemo, limited, verify, sendMail, handler } = require('./_shared');
+import crypto from 'crypto';
+import { isDemo, limited, verify, sendMail, handler } from '../../lib/otp-server';
 
 const TYPES = {
   access: 'Access my data',
@@ -8,7 +8,7 @@ const TYPES = {
   optout: 'Stop marketing emails',
 };
 
-module.exports = handler(async (body, req, res) => {
+export default handler(async (body, req, res) => {
   const data = verify(body.verified);
   if (!data || !data.verified) {
     return res.status(401).json({ error: 'Verification expired. Please verify your email again.' });

@@ -1,7 +1,7 @@
-const crypto = require('crypto');
-const { OTP_TTL_MS, isDemo, limited, sign, cleanEmail, sendMail, handler } = require('./_shared');
+import crypto from 'crypto';
+import { OTP_TTL_MS, isDemo, limited, sign, cleanEmail, sendMail, handler } from '../../lib/otp-server';
 
-module.exports = handler(async (body, req, res) => {
+export default handler(async (body, req, res) => {
   const email = cleanEmail(body.email);
   if (!email) return res.status(400).json({ error: 'Enter a valid email address.' });
 

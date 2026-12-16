@@ -1,6 +1,6 @@
-const { VERIFIED_TTL_MS, limited, sign, verify, handler } = require('./_shared');
+import { VERIFIED_TTL_MS, limited, sign, verify, handler } from '../../lib/otp-server';
 
-module.exports = handler(async (body, req, res) => {
+export default handler(async (body, req, res) => {
   const token = String(body.token || '');
   if (limited(`verify:${token}`, 5, 10 * 60 * 1000)) {
     return res.status(429).json({ error: 'Too many attempts. Request a new code.' });

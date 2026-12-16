@@ -2,8 +2,18 @@
   "name": "leafnest",
   "version": "1.0.0",
   "private": true,
-  "engines": { "node": ">=18" },
+  "engines": {
+    "node": ">=20.9"
+  },
   "dependencies": {
-    "nodemailer": "^7.0.0"
+    "next": "^16.5.2",
+    "nodemailer": "^7.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
   }
 }
