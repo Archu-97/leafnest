@@ -14,6 +14,7 @@ async function post(url, body) {
 export default function OtpForm() {
   const [step, setStep] = useState('email');
   const [email, setEmail] = useState('');
+  const [consent, setConsent] = useState(false);
   const [code, setCode] = useState('');
   const [type, setType] = useState('access');
   const [details, setDetails] = useState('');
@@ -66,6 +67,10 @@ export default function OtpForm() {
         <form onSubmit={sendCode}>
           <label htmlFor="email">Email address</label>
           <input id="email" type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
+          <label className="consent">
+            <input type="checkbox" required checked={consent} onChange={(e) => setConsent(e.target.checked)} />
+            <span>I agree that my email address can be used to verify my identity and handle my privacy request.</span>
+          </label>
           <button className="button" type="submit" disabled={busy}>Send code</button>
         </form>
       )}
