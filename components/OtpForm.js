@@ -38,7 +38,8 @@ export default function OtpForm() {
   };
 
   const sendCode = submit(async () => {
-    const data = await post('/api/send-otp', { email });
+    const transactionId = document.querySelector('input[name="da-transaction-id"]')?.value;
+    const data = await post('/api/send-otp', { email, transactionId });
     setToken(data.token);
     setCode('');
     setStep('code');
@@ -68,8 +69,18 @@ export default function OtpForm() {
           <label htmlFor="email">Email address</label>
           <input id="email" type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
           <label className="consent">
-            <input type="checkbox" required checked={consent} onChange={(e) => setConsent(e.target.checked)} />
-            <span>I agree that my email address can be used to verify my identity and handle my privacy request.</span>
+            <input
+              type="checkbox"
+              required
+              da-trigger="leaf_nest"
+              da-trigger-mode="silent"
+              checked={consent}
+              onChange={(e) => setConsent(e.target.checked)}
+            />
+            <span>
+              I consent to my data being processed to respond to my enquiry <span className="required">*</span>{' '}
+              <a href="#" da-trigger="leaf_nest">View Details</a>
+            </span>
           </label>
           <button className="button" type="submit" disabled={busy}>Send code</button>
         </form>
