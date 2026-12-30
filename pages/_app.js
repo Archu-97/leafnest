@@ -1,8 +1,9 @@
 import { useEffect } from 'react';
 import Script from 'next/script';
 import '../styles/globals.css';
+import site from '../lib/site';
 
-const gtmId = process.env.NEXT_PUBLIC_GTM_ID;
+const { gtmId } = site;
 
 // Sample cookies for testing cookie scanners and consent tools. They hold no real data.
 const dummyCookies = {
